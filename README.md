@@ -15,8 +15,8 @@ performed on a **self-owned, isolated lab device**. No exploitation was performe
 |---|---|
 | Model | TL-WR840N |
 | Hardware revision | v6 (`00000007`) |
-| Firmware | `0.9.1 4.18 v0002.0 Build 231121 Rel.2977n` (built 2023-11-21) |
-| Mgmt IP (lab) | 192.168.0.104 |
+| Firmware | `0.9.1 4.18 v0002.0 Build 220816 Rel.62641n` (built 2022-08-16) |
+| Mgmt IP (lab) | 192.168.0.1 |
 
 ## Method & findings
 
@@ -103,7 +103,7 @@ Sample output ([`sample_output/cve_check.txt`](sample_output/cve_check.txt)):
 
 ```text
 [*] Hardware revision : v6
-[*] Firmware version  : 4.18  (build 231121)
+[*] Firmware version  : 4.18  (build 220816)
 ----------------------------------------------------------------------
 CVE-2018-11714         LIKELY PATCHED (your firmware is newer)
                        └─ Auth bypass / config download via broken session handling (EDB-44781)

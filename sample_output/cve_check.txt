@@ -1,5 +1,5 @@
 [*] Hardware revision : v6
-[*] Firmware version  : 4.18  (build 231121)
+[*] Firmware version  : 4.18  (build 220816)
 ----------------------------------------------------------------------
 CVE-2018-11714         LIKELY PATCHED (your firmware is newer)
                        └─ Auth bypass / config download via broken session handling (EDB-44781)
