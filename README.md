@@ -99,6 +99,22 @@ python3 wr840n_cve_check.py
 python3 wr840n_cve_check.py --fingerprint 192.168.0.104
 ```
 
+Sample output ([`sample_output/cve_check.txt`](sample_output/cve_check.txt)):
+
+```text
+[*] Hardware revision : v6
+[*] Firmware version  : 4.18  (build 231121)
+----------------------------------------------------------------------
+CVE-2018-11714         LIKELY PATCHED (your firmware is newer)
+                       └─ Auth bypass / config download via broken session handling (EDB-44781)
+CVE-2019-15060         VERIFY MANUALLY (affected range unclear)
+                       └─ OS command injection in traceroute function
+CVE-2018-15172         VERIFY MANUALLY (affected range unclear)
+                       └─ Buffer overflow via long Authorization HTTP header
+CVE-2021-46122         NOT APPLICABLE  (different hardware revision)
+CVE-2022-26639..26642  NOT APPLICABLE  (different hardware revision)
+```
+
 ### `tp_login_crypto.py`
 A faithful Python port of the router's client-side login crypto
 (`tpEncrypt.js` + `encrypt.js`). It reproduces the browser's `data`/`sign`
@@ -108,6 +124,33 @@ generation and **prints** them — it does **not** submit a login. Requires the
 ```bash
 python3 tp_login_crypto.py
 ```
+
+The live run fetches the RSA key from the router, so **`crypto_demo.py`** shows
+the same crypto **offline** with a throwaway sample 512-bit key — proving the
+port produces the right blobs (base64 AES `data`, 256-hex-char RSA `sign`) with
+no device:
+
+```bash
+python3 crypto_demo.py
+```
+
+Sample output ([`sample_output/crypto_demo.txt`](sample_output/crypto_demo.txt)):
+
+```text
+[*] SAMPLE RSA key (generated locally, NOT the router's)
+[*] ee  = 10001
+[*] nn  = bf49ff370fc7d566e5140f386e628aea... (512 bits)
+[*] seq = 123456789
+----------------------------------------------------------------------
+[*] AES key string : key=7283326995295411&iv=3077548210169392
+[*] cred hash (MD5): f6fdffe48c908deb0f4c3bd36c032e72
+[*] data (AES b64) : 6OBaOWrNM1zqmcRlt/IbUQ==
+[*] sign (RSA hex) : 76b8d7a8eaf9ce84d7e59cc92535c3e3aac8df4bb7a2d370f6d417452fe3d8ab... (256 hex chars)
+```
+
+*(Note: `cryptography` won't **generate** keys below 1024 bits, but it will
+**encrypt** with a loaded 512-bit key — which is how the firmware's obsolete
+RSA-512 is used.)*
 
 ### `auth_bypass_test.py`
 A **non-destructive** probe for the CVE-2018-11714-style *Referer*-based auth
@@ -124,7 +167,17 @@ python3 auth_bypass_test.py 192.168.0.104
 
 This operationalizes the manual check for **CVE-2018-11714** noted above — run it
 against the self-owned lab unit to confirm whether the Referer bypass is present
-or patched.
+or patched. The verdict line is one of:
+
+```text
+[!!] Device info returned WITHOUT login -> auth bypass PRESENT
+[OK] Protected read was rejected -> auth bypass NOT present (patched)
+```
+
+> **Status:** this is the one script that needs the physical router on the LAN,
+> so it isn't run here (the lab unit is at home, out of reach). Given the
+> firmware is 4.18 vs the ≤ 4.16 affected range, the expected result is *patched* —
+> to be confirmed and added from the next session at the unit.
 
 ## Lessons
 

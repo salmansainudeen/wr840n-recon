@@ -1,0 +1,16 @@
+[*] Hardware revision : v6
+[*] Firmware version  : 4.18  (build 231121)
+----------------------------------------------------------------------
+CVE-2018-11714         LIKELY PATCHED (your firmware is newer)
+                       └─ Auth bypass / config download via broken session handling (EDB-44781)
+CVE-2019-15060         VERIFY MANUALLY (affected range unclear)
+                       └─ OS command injection in traceroute function
+CVE-2018-15172         VERIFY MANUALLY (affected range unclear)
+                       └─ Buffer overflow via long Authorization HTTP header
+CVE-2021-46122         NOT APPLICABLE  (different hardware revision)
+                       └─ Flaw in password-reset feature
+CVE-2022-26639..26642  NOT APPLICABLE  (different hardware revision)
+                       └─ Buffer overflows via DNSServers / minAddress / etc.
+
+[note] 'POTENTIALLY VULNERABLE' and 'VERIFY MANUALLY' are hypotheses,
+       not confirmations. Confirm against NVD/Exploit-DB before trusting.

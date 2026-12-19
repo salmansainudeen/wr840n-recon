@@ -1,0 +1,9 @@
+[*] SAMPLE RSA key (generated locally, NOT the router's)
+[*] ee  = 10001
+[*] nn  = bf49ff370fc7d566e5140f386e628aea... (512 bits)
+[*] seq = 123456789
+----------------------------------------------------------------------
+[*] AES key string : key=7283326995295411&iv=3077548210169392
+[*] cred hash (MD5): f6fdffe48c908deb0f4c3bd36c032e72
+[*] data (AES b64) : 6OBaOWrNM1zqmcRlt/IbUQ==
+[*] sign (RSA hex) : 76b8d7a8eaf9ce84d7e59cc92535c3e3aac8df4bb7a2d370f6d417452fe3d8ab... (256 hex chars)
