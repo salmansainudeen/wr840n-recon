@@ -109,6 +109,23 @@ generation and **prints** them — it does **not** submit a login. Requires the
 python3 tp_login_crypto.py
 ```
 
+### `auth_bypass_test.py`
+A **non-destructive** probe for the CVE-2018-11714-style *Referer*-based auth
+bypass. It issues the same unauthenticated, read-only `ACT_GET` for device info
+**twice** — once **with** a forged `Referer` header and once **without** — and
+compares the two responses. If protected device info returns with no session,
+the bypass is present; if both reads are rejected, the firmware is patched. It
+only *reads* (`ACT_GET=1`): no credentials are submitted and nothing is written.
+
+```bash
+python3 auth_bypass_test.py              # defaults to 192.168.0.104
+python3 auth_bypass_test.py 192.168.0.104
+```
+
+This operationalizes the manual check for **CVE-2018-11714** noted above — run it
+against the self-owned lab unit to confirm whether the Referer bypass is present
+or patched.
+
 ## Lessons
 
 - Public CVEs are a **hypothesis**, not a guarantee — version ranges decide applicability.
