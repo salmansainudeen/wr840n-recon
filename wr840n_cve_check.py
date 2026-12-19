@@ -54,7 +54,7 @@ KNOWN_CVES = [
 # 2) Parse the two strings off the admin page into things we can compare.
 # ---------------------------------------------------------------------------
 def parse_firmware(fw_string):
-    """'0.9.1 4.18 v0002.0 Build 231121 ...' -> ((4, 18), 231121)."""
+    """'0.9.1 4.18 v0002.0 Build 220816 ...' -> ((4, 18), 220816)."""
     # The firmware version is the SECOND whitespace token, like '4.18'.
     ver_match = re.search(r"\b(\d+)\.(\d+)\b", fw_string.split()[1])
     version = (int(ver_match.group(1)), int(ver_match.group(2)))
@@ -101,7 +101,7 @@ def fingerprint(ip):
 # ---------------------------------------------------------------------------
 def main():
     p = argparse.ArgumentParser(description="Passive TL-WR840N CVE presence check")
-    p.add_argument("--fw", default="0.9.1 4.18 v0002.0 Build 231121 Rel.2977n",
+    p.add_argument("--fw", default="0.9.1 4.18 v0002.0 Build 220816 Rel.62641n",
                    help="firmware version string from the admin page")
     p.add_argument("--hw", default="TL-WR840N v6 00000007",
                    help="hardware version string from the admin page")
