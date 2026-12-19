@@ -122,8 +122,12 @@ generation and **prints** them — it does **not** submit a login. Requires the
 `cryptography` package.
 
 ```bash
-python3 tp_login_crypto.py
+python3 tp_login_crypto.py 192.168.0.1   # pass the router IP (default 192.168.0.104)
 ```
+
+A real live run against the lab unit (reads the live `getParm` key, generates
+`data`/`sign`, submits nothing) is captured in
+[`sample_output/login_crypto_live.txt`](sample_output/login_crypto_live.txt).
 
 The live run fetches the RSA key from the router, so **`crypto_demo.py`** shows
 the same crypto **offline** with a throwaway sample 512-bit key — proving the

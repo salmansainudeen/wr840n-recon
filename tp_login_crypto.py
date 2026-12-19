@@ -16,6 +16,7 @@ tool to "reproduce the crypto", not "spray credentials".
 import hashlib
 import secrets
 import base64
+import sys
 import urllib.request
 
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -136,7 +137,7 @@ def fetch_parm(ip: str) -> dict:
 
 
 if __name__ == "__main__":
-    IP = "192.168.0.104"
+    IP = sys.argv[1] if len(sys.argv) > 1 else "192.168.0.104"
 
     # 1) read the server's RSA public key + seq (pre-auth, benign)
     parm = fetch_parm(IP)

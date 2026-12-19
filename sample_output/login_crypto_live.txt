@@ -1,0 +1,12 @@
+[*] ee  = 010001
+[*] nn  = BD59C2765BDB36D830E52A1D07D19B21... (512 bits)
+[*] seq = 1042526968
+----------------------------------------------------------------------
+[*] AES key string : key=2975908298470784&iv=9767707915462215
+[*] cred hash (MD5): f6fdffe48c908deb0f4c3bd36c032e72
+[*] data (AES b64) : zHEviPsygOJRb04h6/h4tQ==
+[*] sign (RSA hex) : 0a3da8ef172a1819bc47871a3bdee0a562cbb4510b258faa18f1f92cd5bf5c7e... (256 hex chars)
+----------------------------------------------------------------------
+[note] This reproduces the browser's encryption only. Nothing was
+       sent to /cgi/login. Wiring that up needs the submit code in
+       lib.js / root.js — read those next.
