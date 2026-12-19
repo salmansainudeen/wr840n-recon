@@ -174,10 +174,29 @@ or patched. The verdict line is one of:
 [OK] Protected read was rejected -> auth bypass NOT present (patched)
 ```
 
-> **Status:** this is the one script that needs the physical router on the LAN,
-> so it isn't run here (the lab unit is at home, out of reach). Given the
-> firmware is 4.18 vs the ≤ 4.16 affected range, the expected result is *patched* —
-> to be confirmed and added from the next session at the unit.
+> **Result — confirmed PRESENT on the lab unit (firmware `Build 220816 Rel.62641n`).**
+> Without a `Referer` header the read is `403 Forbidden`; with a forged
+> `Referer: http://192.168.0.1/` the same unauthenticated `ACT_GET` returns
+> `200 OK` with device info:
+>
+> ```text
+> [0,0,0,0,0,0]0
+> modelName=TL-WR840N
+> description=TP-Link Wireless N Router WR840N
+> softwareVersion=0.9.1 4.18 v0002.0 Build 220816 Rel.62641n
+> hardwareVersion=TL-WR840N v6 00000007
+> [error]0
+> ```
+>
+> The `Referer` header is the **only** gate and is trivially forgeable, so it is
+> not real access control. Only low-sensitivity device info was read (the probe
+> stays read-only on purpose). Full output:
+> [`sample_output/auth_bypass.txt`](sample_output/auth_bypass.txt).
+>
+> **This contradicts the version-based guess.** `wr840n_cve_check.py` rated
+> CVE-2018-11714 *LIKELY PATCHED* from the firmware string, but hands-on testing
+> shows the Referer bypass is live on this build — a concrete instance of the
+> lesson below: a CVE verdict from a version number is a hypothesis, not a result.
 
 ## Lessons
 
